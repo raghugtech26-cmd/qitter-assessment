@@ -1,0 +1,30 @@
+{
+  "name": "@qitter/worker",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "cd ../shared && bun run build && cd ../worker && tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "start": "bare dist/index.js",
+    "test": "node test-debug.js",
+    "test:auto": "node dist/index-test.js"
+  },
+  "dependencies": {
+    "autobase": "^6.0.0",
+    "corestore": "^6.0.0",
+    "hyperbee": "^2.0.0",
+    "hyperswarm": "^4.0.0",
+    "protomux": "^3.0.0",
+    "compact-encoding": "^2.0.0",
+    "bare-sidecar": "^0.3.0",
+    "b4a": "^1.6.6",
+    "@qitter/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}

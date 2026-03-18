@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@qitter/*": ["./*/src"]
+    }
+  },
+  "references": [
+    { "path": "./shared" },
+    { "path": "./worker" },
+    {"path":"./host"}
+  ],
+  "exclude": ["node_modules", "**/dist"]
+}

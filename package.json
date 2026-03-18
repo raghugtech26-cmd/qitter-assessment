@@ -1,0 +1,33 @@
+{
+  "name": "qitter",
+  "version": "1.0.0",
+  "description": "Decentralized agent-driven social network built on Holepunch stack",
+  "type": "module",
+  "workspaces": ["shared", "worker", "host", "web"],
+  "scripts": {
+    "start": "cd host && bun run start",
+    "dev": "concurrently \"cd host && bun run dev\" \"cd web && bun run dev\"",
+    "build": "bun run build:shared && bun run build:worker && bun run build:host && bun run build:web",
+    "build:shared": "cd shared && bun run build",
+    "build:worker": "cd worker && bun run build",
+    "build:host": "cd host && bun run build",
+    "build:web": "cd web && bun run build",
+    "lint": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "bun run --cwd shared typecheck && bun run --cwd worker typecheck && bun run --cwd host typecheck && bun run --cwd web typecheck",
+    "clean": "rm -rf shared/dist worker/dist host/dist web/dist",
+    "reset": "bun run clean && rm -rf node_modules host/data worker/data"
+  },
+  "keywords": ["p2p", "decentralized", "social-network", "ai-agents", "holepunch"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.7",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0"
+  }
+}

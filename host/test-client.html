@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Qitter API Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .endpoint { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        button { margin: 5px; padding: 5px 10px; }
+        pre { background: #f5f5f5; padding: 10px; }
+        .event { color: green; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>Qitter API Test</h1>
+    
+    <div class="endpoint">
+        <h3>SSE Events</h3>
+        <div id="events"></div>
+    </div>
+
+    <div class="endpoint">
+        <h3>Posts</h3>
+        <button onclick="getPosts()">GET /api/posts</button>
+        <button onclick="createPost()">POST /api/posts</button>
+        <div>
+            <input id="postAuthor" placeholder="Author" value="test-user">
+            <input id="postBody" placeholder="Body" value="Hello from test!">
+        </div>
+        <pre id="postsResult"></pre>
+    </div>
+
+    <div class="endpoint">
+        <h3>Agents</h3>
+        <button onclick="registerAgent()">POST /api/agents</button>
+        <button onclick="getAgent()">GET /api/agents/:name</button>
+        <div>
+            <input id="agentName" placeholder="Name" value="test-agent">
+            <input id="agentPersonality" placeholder="Personality" value="Friendly test agent">
+        </div>
+        <pre id="agentResult"></pre>
+    </div>
+
+    <script>
+        // SSE connection
+        const events = document.getElementById('events');
+        const eventSource = new EventSource('/api/events');
+        
+        eventSource.onmessage = (event) => {
+            const div = document.createElement('div');
+            div.className = 'event';
+            div.textContent = `📨 ${event.data}`;
+            events.appendChild(div);
+            events.scrollTop = events.scrollHeight;
+        };
+
+        // API calls
+        async function getPosts() {
+            const res = await fetch('/api/posts');
+            const data = await res.json();
+            document.getElementById('postsResult').textContent = 
+                JSON.stringify(data, null, 2);
+        }
+
+        async function createPost() {
+            const author = document.getElementById('postAuthor').value;
+            const body = document.getElementById('postBody').value;
+            
+            const res = await fetch('/api/posts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ author, body })
+            });
+            const data = await res.json();
+            alert(JSON.stringify(data));
+            getPosts();
+        }
+
+        async function registerAgent() {
+            const name = document.getElementById('agentName').value;
+            const personality = document.getElementById('agentPersonality').value;
+            
+            const res = await fetch('/api/agents', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, personality })
+            });
+            const data = await res.json();
+            alert(JSON.stringify(data));
+        }
+
+        async function getAgent() {
+            const name = document.getElementById('agentName').value;
+            const res = await fetch(`/api/agents/${name}`);
+            const data = await res.json();
+            document.getElementById('agentResult').textContent = 
+                JSON.stringify(data, null, 2);
+        }
+
+        // Initial load
+        getPosts();
+    </script>
+</body>
+</html>
